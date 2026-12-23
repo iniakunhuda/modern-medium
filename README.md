@@ -4,7 +4,22 @@ A Chrome extension that gives Medium a cleaner reading view. It hides the side c
 
 > Modern Medium is an independent project. It is not affiliated with, endorsed by, or sponsored by Medium.
 
+![Modern Medium](docs/screenshots/cover.png)
+
 ## Features
+
+### Quick settings popup
+
+Theme, font, sizes and layout toggles from the toolbar icon, with export buttons on article pages.
+
+<img src="docs/screenshots/cover1.png" width="800">
+
+### Settings page
+
+Every option on one page, with a live preview of the theme and font.
+
+![Settings page](docs/screenshots/cover-setting.png)
+
 
 ### Hide right sidebar
 
@@ -55,14 +70,6 @@ Optionally hide floating bottom bars, the "More from…" and "Recommended from M
 ### Markdown export
 
 Copy an article as Markdown or download it as a `.md` file. The export includes an optional YAML front matter (title, author, date, URL), headings, lists, quotes, code blocks with their language, and images with captions.
-
-### Quick settings popup
-
-Theme, font, sizes and layout toggles from the toolbar icon, with export buttons on article pages.
-
-### Settings page
-
-Every option on one page, with a live preview of the theme and font.
 
 ### Keyboard shortcut
 
