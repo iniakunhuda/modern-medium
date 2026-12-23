@@ -71,6 +71,77 @@
     // Not a Medium tab (no content script there): keep the export bar hidden.
   }
 
+  // ------------------------------------- publications on their own domain
+  // medium.com always works. Other sites (medium.engineering, …) are turned
+  // on one at a time: Chrome asks the reader for access to that site only,
+  // and background.js then runs the content script there.
+  const host = (() => {
+    try {
+      const u = new URL(tab.url);
+      return u.protocol === 'https:' ? u.hostname : '';
+    } catch (_) { return ''; }
+  })();
+  const siteOrigin = `https://${host}/*`;
+
+  // Runs inside the page (activeTab): Medium's app links and its CDN.
+  function looksLikeMedium() {
+    return !!document.querySelector([
+      'meta[property="al:android:package"][content="com.medium.reader"]',
+      'meta[property="al:ios:app_name"][content="Medium"]',
+      'script[src*="cdn-client.medium.com"]',
+      'link[href*="cdn-client.medium.com"]'
+    ].join(','));
+  }
+
+  function siteMessage(before, after) {
+    const text = $('siteText');
+    text.replaceChildren(before, Object.assign(document.createElement('b'), { textContent: host }), after);
+  }
+
+  async function showSite() {
+    $('site').hidden = true;
+    $('siteEnable').hidden = true;
+    $('siteRemove').hidden = true;
+    if (!host || /(^|\.)medium\.com$/.test(host)) return;
+    if (await chrome.permissions.contains({ origins: [siteOrigin] })) {
+      siteMessage('Modern Medium is on for ', '.');
+      $('siteRemove').hidden = false;
+      $('site').hidden = false;
+      return;
+    }
+    let isMedium = false;
+    try {
+      const [res] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: looksLikeMedium });
+      isMedium = !!(res && res.result);
+    } catch (_) { /* a page Chrome does not let extensions read */ }
+    if (!isMedium) return;
+    siteMessage('This is a Medium publication on its own domain, ', '.');
+    $('siteEnable').textContent = `Enable on ${host}`;
+    $('siteEnable').hidden = false;
+    $('site').hidden = false;
+  }
+
+  $('siteEnable').addEventListener('click', async () => {
+    // Chrome shows its own prompt; background.js applies the script to the tab.
+    const granted = await chrome.permissions.request({ origins: [siteOrigin] });
+    if (!granted) return;
+    await showSite();
+    setTimeout(async () => {
+      try {
+        const status = await ask('cmr-status');
+        $('export').hidden = !(status && status.isArticle);
+      } catch (_) { /* script not there yet */ }
+    }, 500);
+  });
+
+  $('siteRemove').addEventListener('click', async () => {
+    await chrome.permissions.remove({ origins: [siteOrigin] });
+    chrome.tabs.reload(tab.id); // back to Medium's own layout
+    window.close();
+  });
+
+  showSite();
+
   async function getMarkdown() {
     $('exportStatus').textContent = '';
     for (const b of $$('.chip')) b.disabled = true;

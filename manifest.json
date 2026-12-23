@@ -4,7 +4,12 @@
   "version": "0.2.0",
   "description": "A cleaner reading view for Medium articles: hides the side columns, centers the article, and adds themes and typography controls.",
   "permissions": [
-    "storage"
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
   ],
   "background": {
     "service_worker": "background.js"

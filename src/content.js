@@ -8,6 +8,10 @@
 (() => {
   'use strict';
 
+  // background.js may inject into a tab that already has the script.
+  if (window.__cmrLoaded) return;
+  window.__cmrLoaded = true;
+
   const CACHE_KEY = 'cmr-settings';
   const root = document.documentElement;
   let S = { ...CMR_DEFAULTS };
@@ -25,13 +29,29 @@
 
   // Bundled fonts are only fetched when chosen.
   const loadedFonts = new Set();
+  const onMediumCom = /(^|\.)medium\.com$/.test(location.hostname);
   function loadFont(id) {
-    if (loadedFonts.has(id) || !cmrFont(id).file) return;
+    const f = cmrFont(id);
+    if (loadedFonts.has(id) || !f.file) return;
     loadedFonts.add(id);
-    const style = document.createElement('style');
-    style.dataset.cmrFont = id;
-    style.textContent = cmrFontFaceCSS(id);
-    (document.head || root).appendChild(style);
+    if (onMediumCom) {
+      const style = document.createElement('style');
+      style.dataset.cmrFont = id;
+      style.textContent = cmrFontFaceCSS(id);
+      (document.head || root).appendChild(style);
+      return;
+    }
+    // Custom domain: the font files are not web-accessible there, so the
+    // background page sends their bytes (see background.js).
+    const family = f.stack.match(/^"([^"]+)"/)[1];
+    chrome.runtime.sendMessage({ type: 'cmr-font', file: f.file }, (res) => {
+      if (chrome.runtime.lastError || !res || !res.faces) { loadedFonts.delete(id); return; }
+      for (const { style, data } of res.faces) {
+        const bytes = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
+        const face = new FontFace(family, bytes.buffer, { style, weight: '400 700', display: 'swap' });
+        document.fonts.add(face);
+      }
+    });
   }
 
   // Synchronous cache so the theme applies before first paint (no white flash).
