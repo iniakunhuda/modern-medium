@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modern Medium · Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <img src="../icons/icon48.png" alt="" class="logo">
+      <div class="title">
+        <h1>Modern Medium</h1>
+        <p>Settings</p>
+      </div>
+      <label class="switch-row">
+        <span id="enabledLabel">On</span>
+        <span class="switch"><input type="checkbox" data-key="enabled"><span></span></span>
+      </label>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main id="settings">
+
+      <section>
+        <h2>Theme</h2>
+        <div class="segmented" role="radiogroup" aria-label="Theme mode">
+          <button data-mode="fixed">Fixed theme</button>
+          <button data-mode="auto">Auto: follow system</button>
+        </div>
+
+        <div id="fixedThemes">
+          <div class="themes" data-target="theme"></div>
+        </div>
+
+        <div id="autoThemes" hidden>
+          <p class="hint" id="systemNow"></p>
+          <h3>When the system is light</h3>
+          <div class="themes" data-target="autoLight"></div>
+          <h3>When the system is dark</h3>
+          <div class="themes" data-target="autoDark"></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Font</h2>
+        <div class="fonts" id="fonts" role="radiogroup" aria-label="Font"></div>
+        <div id="customFontRow" class="custom-font" hidden>
+          <label for="customFont">Font name installed on this computer</label>
+          <input type="text" id="customFont" placeholder="e.g. Iowan Old Style" spellcheck="false" autocomplete="off">
+          <p class="hint">Type the exact name as it appears in your system's font list. If the name is not found, the text falls back to Georgia.</p>
+        </div>
+
+        <div class="sliders">
+          <div class="slider">
+            <label for="fontSize">Font size</label>
+            <output data-for="fontSize" data-unit="px"></output>
+            <input type="range" id="fontSize" data-key="fontSize" min="15" max="28" step="1">
+          </div>
+          <div class="slider">
+            <label for="lineHeight">Line height</label>
+            <output data-for="lineHeight"></output>
+            <input type="range" id="lineHeight" data-key="lineHeight" min="1.3" max="2.2" step="0.05">
+          </div>
+          <div class="slider">
+            <label for="width">Column width</label>
+            <output data-for="width" data-unit="px"></output>
+            <input type="range" id="width" data-key="width" min="560" max="1100" step="20">
+          </div>
+        </div>
+        <label class="row"><span><b>Justify text</b></span><input type="checkbox" data-key="justify"><i class="toggle"></i></label>
+      </section>
+
+      <section>
+        <h2>Layout</h2>
+        <label class="row"><span><b>Hide right sidebar</b><small>On article pages. The article moves to the center.</small></span><input type="checkbox" data-key="hideSidebar"><i class="toggle"></i></label>
+        <label class="row"><span><b>Hide left navigation</b><small>On article pages only. Home keeps its navigation.</small></span><input type="checkbox" data-key="hideLeftNav"><i class="toggle"></i></label>
+        <label class="row"><span><b>Clean home feed</b><small>Home, tag, profile and list pages: hide the right column and center the feed.</small></span><input type="checkbox" data-key="cleanFeed"><i class="toggle"></i></label>
+        <label class="row"><span><b>Auto-hide header on scroll</b><small>The top bar slides away when scrolling down and comes back when scrolling up.</small></span><input type="checkbox" data-key="autoHideHeader"><i class="toggle"></i></label>
+        <label class="row"><span><b>Hide floating bottom bar</b></span><input type="checkbox" data-key="hideBottomBar"><i class="toggle"></i></label>
+        <label class="row"><span><b>Hide "More from" &amp; recommendations</b><small>Below the article.</small></span><input type="checkbox" data-key="hideRecommendations"><i class="toggle"></i></label>
+        <label class="row"><span><b>Hide sign-in pop-ups</b><small>Such as Google's "Sign in with Google" prompt.</small></span><input type="checkbox" data-key="hideSignInPrompts"><i class="toggle"></i></label>
+        <label class="row"><span><b>Reading progress bar</b></span><input type="checkbox" data-key="progressBar"><i class="toggle"></i></label>
+      </section>
+
+      <section>
+        <h2>Markdown export</h2>
+        <p class="hint">Open an article, click the extension icon, then use <b>Copy Markdown</b> or <b>Download .md</b>.</p>
+        <label class="row"><span><b>Front matter</b><small>A YAML header with title, author, date and URL.</small></span><input type="checkbox" data-key="mdFrontMatter"><i class="toggle"></i></label>
+        <label class="row"><span><b>Include images</b><small>As links to Medium's image server. Captions are always kept.</small></span><input type="checkbox" data-key="mdImages"><i class="toggle"></i></label>
+      </section>
+
+      <section>
+        <h2>Keyboard shortcut</h2>
+        <div class="row static">
+          <span><b>Turn on / off</b><small id="shortcutText">Alt+Shift+M</small></span>
+          <button id="editShortcut" class="button">Change</button>
+        </div>
+      </section>
+
+      <section class="end">
+        <button id="reset" class="button danger">Reset all settings</button>
+        <span id="saved" class="saved" role="status"></span>
+      </section>
+    </main>
+
+    <aside class="preview-wrap" aria-label="Preview">
+      <div class="preview-label">Preview</div>
+      <article class="preview" id="preview">
+        <h1>Reverse engineering our own algorithm</h1>
+        <div class="meta">Medium Engineering · 8 min read</div>
+        <p>Recommendations work best when readers can see <em>why</em> a story was picked for them. We set out to explain the ranking without changing it.</p>
+        <blockquote>A good explanation is short, true, and points at something the reader already cares about.</blockquote>
+        <p>The first version looked at which signals moved a story's score the most, then turned the strongest one into a single sentence under the headline.</p>
+      </article>
+      <p class="hint preview-note">Size and line height are shown as on the page. Column width only applies on Medium.</p>
+    </aside>
+  </div>
+
+  <script src="../src/defaults.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

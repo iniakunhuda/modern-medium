@@ -1,0 +1,103 @@
+/* Modern Medium. Every rule is scoped to html[data-cmr], which the
+   content script removes when the extension is switched off. */
+
+/* ---------------------------------------------------------------- themes */
+html[data-cmr][data-cmr-theme="sepia"] {
+  --cmr-bg: #f4ecd8; --cmr-bg2: #eadfc4; --cmr-fg: #3f3122; --cmr-fg2: #7a6a55; --cmr-bd: #ddcfae; --cmr-accent: #a0612a;
+}
+html[data-cmr][data-cmr-theme="slate"] {
+  --cmr-bg: #1f2933; --cmr-bg2: #2a3642; --cmr-fg: #e4e7eb; --cmr-fg2: #9aa5b1; --cmr-bd: #3a4756; --cmr-accent: #7cc4fa;
+}
+html[data-cmr][data-cmr-theme="dark"] {
+  --cmr-bg: #1c1c1e; --cmr-bg2: #2a2a2d; --cmr-fg: #e6e6e6; --cmr-fg2: #a1a1a6; --cmr-bd: #38383c; --cmr-accent: #6fcf73;
+}
+html[data-cmr][data-cmr-theme="black"] {
+  --cmr-bg: #000; --cmr-bg2: #141414; --cmr-fg: #d9d9d9; --cmr-fg2: #8c8c8c; --cmr-bd: #262626; --cmr-accent: #6fcf73;
+}
+html[data-cmr]:not([data-cmr-theme="light"]),
+html[data-cmr]:not([data-cmr-theme="light"]) body {
+  background-color: var(--cmr-bg) !important;
+  color: var(--cmr-fg) !important;
+}
+html[data-cmr]:not([data-cmr-theme="light"]) [data-cmr-bg="1"] { background-color: var(--cmr-bg) !important; }
+html[data-cmr]:not([data-cmr-theme="light"]) [data-cmr-bg="2"] { background-color: var(--cmr-bg2) !important; }
+html[data-cmr]:not([data-cmr-theme="light"]) [data-cmr-fg="1"] { color: var(--cmr-fg) !important; }
+html[data-cmr]:not([data-cmr-theme="light"]) [data-cmr-fg="2"] { color: var(--cmr-fg2) !important; }
+html[data-cmr]:not([data-cmr-theme="light"]) [data-cmr-bd] { border-color: var(--cmr-bd) !important; }
+html[data-cmr]:not([data-cmr-theme="light"]) pre { background-color: var(--cmr-bg2) !important; }
+html[data-cmr]:not([data-cmr-theme="light"]) ::selection { background: var(--cmr-accent); color: #000; }
+/* Dark themes: tone down bright images a little. */
+html[data-cmr][data-cmr-theme="dark"] article img,
+html[data-cmr][data-cmr-theme="black"] article img,
+html[data-cmr][data-cmr-theme="slate"] article img { filter: brightness(.9); }
+
+/* -------------------------------------------------- side columns & center */
+html[data-cmr][data-cmr-article][data-cmr-hide-sidebar] [data-cmr-side="right"],
+html[data-cmr][data-cmr-article][data-cmr-hide-leftnav] [data-cmr-side="left"],
+html[data-cmr][data-cmr-feed][data-cmr-clean-feed] [data-cmr-side="right"] {
+  display: none !important;
+}
+html[data-cmr][data-cmr-article][data-cmr-hide-sidebar] [data-cmr-row],
+html[data-cmr][data-cmr-feed][data-cmr-clean-feed] [data-cmr-row] {
+  justify-content: center !important;
+}
+/* Feed: keep its own width, just center it. The left navigation stays. */
+html[data-cmr][data-cmr-feed][data-cmr-clean-feed] [data-cmr-feedmain] {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+html[data-cmr][data-cmr-article][data-cmr-hide-sidebar] [data-cmr-center] {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  max-width: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* ----------------------------------------------------------- reading column */
+html[data-cmr][data-cmr-article] [data-cmr-col] {
+  max-width: var(--cmr-width) !important;
+}
+html[data-cmr][data-cmr-article] [data-cmr-p] {
+  font-size: var(--cmr-fs) !important;
+  line-height: var(--cmr-lh) !important;
+}
+html[data-cmr][data-cmr-article][data-cmr-justify] [data-cmr-p] {
+  text-align: justify !important;
+  hyphens: auto !important;
+}
+/* --cmr-font is set from the chosen font (see CMR_FONTS in defaults.js). */
+html[data-cmr][data-cmr-article][data-cmr-font] article :is([data-cmr-p], h1, h2, h3, h4, blockquote) {
+  font-family: var(--cmr-font) !important;
+}
+
+/* -------------------------------------------------------------------- bars */
+html[data-cmr] [data-cmr-topbar] {
+  transition: transform .25s ease !important;
+}
+html[data-cmr][data-cmr-autohide][data-cmr-scrolled-down] [data-cmr-topbar] {
+  transform: translateY(-110%) !important;
+}
+html[data-cmr][data-cmr-hide-bottombar] [data-cmr-bottombar],
+html[data-cmr][data-cmr-hide-signin] [data-cmr-signin],
+html[data-cmr][data-cmr-article][data-cmr-hide-recs] [data-cmr-recs] {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------ progress bar */
+#cmr-progress {
+  display: none;
+}
+html[data-cmr][data-cmr-article][data-cmr-progress] #cmr-progress {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 2147483647;
+  pointer-events: none;
+  background: var(--cmr-accent, #1a8917);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}

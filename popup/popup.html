@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Modern Medium</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <img src="../icons/icon48.png" alt="" class="logo">
+    <div class="title">
+      <h1>Modern Medium</h1>
+      <p>Clean reading view</p>
+    </div>
+    <label class="switch" title="Turn on or off (Alt+Shift+M)">
+      <input type="checkbox" data-key="enabled">
+      <span></span>
+    </label>
+  </header>
+
+  <div id="export" class="export" hidden>
+    <span class="export-label">Article</span>
+    <button id="copyMd" class="chip">Copy Markdown</button>
+    <button id="downloadMd" class="chip">Download .md</button>
+    <span id="exportStatus" class="export-status" role="status"></span>
+  </div>
+
+  <main id="settings">
+    <section>
+      <h2>Theme</h2>
+      <div class="themes" role="radiogroup" aria-label="Theme">
+        <button data-theme="light"><i></i>Light</button>
+        <button data-theme="sepia"><i></i>Sepia</button>
+        <button data-theme="slate"><i></i>Slate</button>
+        <button data-theme="dark"><i></i>Dark</button>
+        <button data-theme="black"><i></i>Black</button>
+      </div>
+      <p id="autoNote" class="note" hidden></p>
+    </section>
+
+    <section>
+      <h2>Font</h2>
+      <div class="segmented" role="radiogroup" aria-label="Font">
+        <button data-font="original">Original</button>
+        <button data-font="serif" class="serif">Serif</button>
+        <button data-font="sans" class="sans">Sans</button>
+      </div>
+      <p id="fontNote" class="note" hidden></p>
+      <div class="slider">
+        <label for="fontSize">Font size</label>
+        <output data-for="fontSize" data-unit="px"></output>
+        <input type="range" id="fontSize" data-key="fontSize" min="15" max="28" step="1">
+      </div>
+      <div class="slider">
+        <label for="lineHeight">Line height</label>
+        <output data-for="lineHeight"></output>
+        <input type="range" id="lineHeight" data-key="lineHeight" min="1.3" max="2.2" step="0.05">
+      </div>
+      <div class="slider">
+        <label for="width">Column width</label>
+        <output data-for="width" data-unit="px"></output>
+        <input type="range" id="width" data-key="width" min="560" max="1100" step="20">
+      </div>
+      <label class="row"><span>Justify text</span><input type="checkbox" data-key="justify"><i class="toggle"></i></label>
+    </section>
+
+    <section>
+      <h2>Layout</h2>
+      <label class="row"><span>Hide right sidebar</span><input type="checkbox" data-key="hideSidebar"><i class="toggle"></i></label>
+      <label class="row"><span>Clean home feed</span><input type="checkbox" data-key="cleanFeed"><i class="toggle"></i></label>
+      <label class="row"><span>Hide left navigation</span><input type="checkbox" data-key="hideLeftNav"><i class="toggle"></i></label>
+      <label class="row"><span>Auto-hide header on scroll</span><input type="checkbox" data-key="autoHideHeader"><i class="toggle"></i></label>
+      <label class="row"><span>Hide floating bottom bar</span><input type="checkbox" data-key="hideBottomBar"><i class="toggle"></i></label>
+      <label class="row"><span>Hide "More from" &amp; recommendations</span><input type="checkbox" data-key="hideRecommendations"><i class="toggle"></i></label>
+      <label class="row"><span>Hide sign-in pop-ups</span><input type="checkbox" data-key="hideSignInPrompts"><i class="toggle"></i></label>
+      <label class="row"><span>Reading progress bar</span><input type="checkbox" data-key="progressBar"><i class="toggle"></i></label>
+    </section>
+  </main>
+
+  <footer>
+    <button id="reset" class="link">Reset to defaults</button>
+    <button id="openOptions" class="link">All settings →</button>
+  </footer>
+
+  <script src="../src/defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
