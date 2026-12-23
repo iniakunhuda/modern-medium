@@ -4,21 +4,21 @@ A Chrome extension that gives Medium a cleaner reading view. It hides the side c
 
 > Modern Medium is an independent project. It is not affiliated with, endorsed by, or sponsored by Medium.
 
-<!-- Add a hero screenshot here, e.g. ![Modern Medium](docs/screenshots/hero.png) -->
+![Modern Medium](docs/screenshots/after.png)
 
 ## Features
 
 | Feature | Description | Screenshot |
 | --- | --- | --- |
-| Hide right sidebar | On article pages, the right column is removed and the article moves to the center of the page. | |
+| Hide right sidebar | On article pages, the right column is removed and the article moves to the center of the page. | <img src="docs/screenshots/before.png" width="240"><br><img src="docs/screenshots/after.png" width="240"> |
 | Hide left navigation | Hides the left navigation column on article pages. Home keeps its navigation. | |
-| Clean home feed | On home, tag, profile and list pages, the right column is hidden and the feed is centered. | |
-| Themes | Five reading themes: Light, Sepia, Slate, Dark and Black. Medium's backgrounds, text and borders are recolored to match. | |
+| Clean home feed | On home, tag, profile and list pages, the right column is hidden and the feed is centered. | <img src="docs/screenshots/feed-before.png" width="240"><br><img src="docs/screenshots/feed-after.png" width="240"> |
+| Themes | Five reading themes: Light, Sepia, Slate, Dark and Black. Medium's backgrounds, text and borders are recolored to match. | <img src="docs/screenshots/theme-sepia.png" width="240"><br><img src="docs/screenshots/theme-slate.png" width="240"><br><img src="docs/screenshots/theme-dark.png" width="240"><br><img src="docs/screenshots/theme-black.png" width="240"> |
 | Auto theme | Follows your system's light/dark mode. You choose which theme to use for light mode and which for dark mode. | |
-| Fonts | Original, Charter and System sans, plus seven bundled fonts: Literata, Merriweather, Lora, Source Serif 4, Inter, IBM Plex Sans and Atkinson Hyperlegible. You can also use any font installed on your computer. | |
-| Typography controls | Font size, line height, reading column width and justified text. | |
-| Auto-hide header | The top bar slides away when you scroll down and comes back when you scroll up. | |
-| Reading progress bar | A thin bar at the top of the page shows how far you are through the article. | |
+| Fonts | Original, Charter and System sans, plus seven bundled fonts: Literata, Merriweather, Lora, Source Serif 4, Inter, IBM Plex Sans and Atkinson Hyperlegible. You can also use any font installed on your computer. | <img src="docs/screenshots/typography.png" width="240"> |
+| Typography controls | Font size, line height, reading column width and justified text. | <img src="docs/screenshots/typography.png" width="240"> |
+| Auto-hide header | The top bar slides away when you scroll down and comes back when you scroll up. | <img src="docs/screenshots/autohide-progress.png" width="240"> |
+| Reading progress bar | A thin bar at the top of the page shows how far you are through the article. | <img src="docs/screenshots/autohide-progress.png" width="240"> |
 | Hide distractions | Optionally hide floating bottom bars, the "More from…" and "Recommended from Medium" sections, and "Sign in with Google" pop-ups. | |
 | Markdown export | Copy an article as Markdown or download it as a `.md` file. The export includes an optional YAML front matter (title, author, date, URL), headings, lists, quotes, code blocks with their language, and images with captions. | |
 | Quick settings popup | Theme, font, sizes and layout toggles from the toolbar icon, with export buttons on article pages. | |
