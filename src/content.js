@@ -217,28 +217,75 @@
   // --------------------------------------------------------- color scanning
   // Themes recolor whatever Medium paints white / light grey / dark text,
   // found by computed color, so they keep working when Medium's CSS changes.
-  const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'IMG', 'VIDEO', 'IFRAME', 'CANVAS', 'PICTURE', 'SOURCE', 'path', 'circle', 'rect', 'g', 'use']);
+  const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'IMG', 'VIDEO', 'IFRAME', 'CANVAS', 'PICTURE', 'SOURCE']);
+  // Inside an <svg>, only these are painted; the rest (g, defs, symbol…) are skipped.
+  const SVG_SHAPES = new Set(['path', 'circle', 'rect', 'ellipse', 'line', 'polyline', 'polygon', 'use', 'text']);
   const pendingScan = new Set();
   const scanned = new WeakSet();
+
+  // '1' for dark grey/black, '2' for mid grey, '' for anything else
+  // (light, colored or transparent). Used for text, SVG fill and stroke.
+  function darkLevel(str) {
+    const c = parseRGB(str);
+    if (!c || c.a === 0 || chroma(c) >= 40) return '';
+    const l = lightness(c);
+    return l < 0.3 ? '1' : l < 0.7 ? '2' : '';
+  }
+
+  // Whether the nearest opaque background above `el` is one the themes leave
+  // as it is: a colored one, such as Medium's yellow promo banner. Whatever
+  // sits on it keeps Medium's own colors, or light text would land on yellow.
+  // Cached per ancestor: the value describes that ancestor's descendants.
+  const keptContext = new WeakMap();
+  function onKeptBackground(el) {
+    const chain = [];
+    let keep = false;
+    for (let p = el.parentElement; p; p = p.parentElement) {
+      if (keptContext.has(p)) { keep = keptContext.get(p); break; }
+      chain.push(p);
+      // Already recolored by a theme (sepia is a little colored itself).
+      if (p === document.body || p === root || p.hasAttribute('data-cmr-bg')) break;
+      const bg = parseRGB(getComputedStyle(p).backgroundColor);
+      if (bg && bg.a > 0.5) { keep = chroma(bg) >= 24; break; }
+    }
+    for (const p of chain) keptContext.set(p, keep);
+    return keep;
+  }
 
   // Read phase only: returns the marks for one element, touches nothing.
   // (Reading and writing alternately would force a style recalc per element.)
   function classifyColors(el) {
     const marks = {};
     if (el.closest('pre') && el.tagName !== 'PRE') return marks; // keep code highlighting
+    if (onKeptBackground(el)) return marks;
     const cs = getComputedStyle(el);
+
+    // SVG shapes paint with fill/stroke, often a fixed dark grey (the Medium
+    // logo is fill="#242424"), which `color` does not reach.
+    if (el instanceof SVGElement && el.tagName !== 'svg') {
+      if (!SVG_SHAPES.has(el.tagName)) return marks;
+      const fill = darkLevel(cs.fill);
+      const stroke = darkLevel(cs.stroke);
+      if (fill) marks['data-cmr-fill'] = fill;
+      if (stroke) marks['data-cmr-stroke'] = stroke;
+      return marks;
+    }
+
     const bg = parseRGB(cs.backgroundColor);
-    if (bg && bg.a > 0.5 && chroma(bg) < 24) {
+    if (bg && bg.a > 0.5) {
+      if (chroma(bg) >= 24) return marks; // a colored element: leave it and its text alone
       const l = lightness(bg);
       if (l > 0.94) marks['data-cmr-bg'] = '1';
       else if (l > 0.82) marks['data-cmr-bg'] = '2';
+      else if (l < 0.2) {
+        // A small black control (Write, Sign up, Follow) would vanish
+        // against a dark theme's background; dark themes lift it.
+        const r = el.getBoundingClientRect();
+        if (r.width > 0 && r.width <= 360 && r.height <= 64) marks['data-cmr-solid'] = '';
+      }
     }
-    const fg = parseRGB(cs.color);
-    if (fg && chroma(fg) < 40) {
-      const l = lightness(fg);
-      if (l < 0.3) marks['data-cmr-fg'] = '1';
-      else if (l < 0.7) marks['data-cmr-fg'] = '2';
-    }
+    const fg = darkLevel(cs.color);
+    if (fg) marks['data-cmr-fg'] = fg;
     for (const side of ['Top', 'Bottom', 'Left', 'Right']) {
       if (parseFloat(cs[`border${side}Width`]) > 0) {
         const bc = parseRGB(cs[`border${side}Color`]);
